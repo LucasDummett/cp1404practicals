@@ -1,10 +1,14 @@
-"""Band example with list of musicians."""
+"""Band example with list of musicians.
+Estimate: 20 minutes
+Actual: 30 minutes
+"""
 from band import Band
 from musician import Musician
 from guitar import Guitar
 
 
 def main():
+    """Create and use a Band object to test the band class program."""
     band = Band("Extreme")
     nuno = Musician("Nuno Bettencourt")
     nuno.add(Guitar("Washburn N4", 1990, 2499.95))
