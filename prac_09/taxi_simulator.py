@@ -12,7 +12,7 @@ TAXIS = [Taxi(100, "Prius"), SilverServiceTaxi(100, "Limo", 2), SilverServiceTax
 
 
 def main():
-    current_taxi = False
+    current_taxi = None
     total_cost = 0
     print("Lets drive!")
     print(MENU)
@@ -22,8 +22,7 @@ def main():
             if current_taxi:
                 current_taxi.start_fare()
                 journey_length = float(input("Drive how far? "))
-                current_taxi.drive(journey_length)
-                trip_cost = current_taxi.get_fare()
+                trip_cost = calculate_trip_cost(current_taxi, journey_length)
                 total_cost += trip_cost
                 print(f"Your {current_taxi} cost you ${trip_cost}")
             else:
@@ -32,6 +31,10 @@ def main():
         choice = input(">>>").strip().lower()
 
 
+def calculate_trip_cost(current_taxi: bool, journey_length: float):
+    current_taxi.drive(journey_length)
+    trip_cost = current_taxi.get_fare()
+    return trip_cost
 
 
 main()
