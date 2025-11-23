@@ -52,8 +52,8 @@ def handle_taxi_choice(taxis):
     """Handle taxi selection menu option."""
     print("Taxis available:")
     display_taxis(taxis)
-    taxi_choice = int(input("Choose taxi: "))
     try:
+        taxi_choice = int(input("Choose taxi: "))
         current_taxi = taxis[taxi_choice]
     except (ValueError, IndexError):
         print("Invalid taxi choice")
