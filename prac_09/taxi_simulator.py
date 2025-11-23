@@ -3,19 +3,35 @@ Lucas Dummett
 Estimate: 1 Hour
 Actual:
 """
+from prac_09.taxi import Taxi
+from prac_09.silver_service_taxi import SilverServiceTaxi
+
+MENU = "q)uit, c)hoose taxi, d)rive"
+
+TAXIS = [Taxi(100, "Prius"), SilverServiceTaxi(100, "Limo", 2), SilverServiceTaxi(200, "Hummer", 4)]
 
 
 def main():
+    current_taxi = False
+    total_cost = 0
     print("Lets drive!")
-    display_menu()
-    choice = input(">>> ")
-    while choice != "":
+    print(MENU)
+    choice = input(">>> ").strip().lower()
+    while choice != "q":
         if choice == "d":
-            print("test")
+            if current_taxi:
+                current_taxi.start_fare()
+                journey_length = float(input("Drive how far? "))
+                current_taxi.drive(journey_length)
+                trip_cost = current_taxi.get_fare()
+                total_cost += trip_cost
+                print(f"Your {current_taxi} cost you ${trip_cost}")
+            else:
+                print("You need to choose a taxi before you can drive")
+        print(MENU)
+        choice = input(">>>").strip().lower()
 
 
-def display_menu():
-    print("q)uit, c)hoose taxi, d)rive")
 
 
 main()
