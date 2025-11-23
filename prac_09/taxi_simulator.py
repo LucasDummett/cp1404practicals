@@ -8,7 +8,7 @@ from prac_09.silver_service_taxi import SilverServiceTaxi
 
 MENU = "q)uit, c)hoose taxi, d)rive"
 
-TAXIS = [Taxi(100, "Prius"), SilverServiceTaxi(100, "Limo", 2), SilverServiceTaxi(200, "Hummer", 4)]
+taxis = [Taxi(100.0, "Prius"), SilverServiceTaxi(100.0, "Limo", 2), SilverServiceTaxi(200.0, "Hummer", 4)]
 
 
 def main():
@@ -28,6 +28,9 @@ def main():
         print(MENU)
         choice = input(">>>").strip().lower()
 
+    print("Taxis are now:")
+    display_taxis()
+
 
 def handle_d_choice(current_taxi, total_cost):
     if current_taxi:
@@ -41,19 +44,23 @@ def handle_d_choice(current_taxi, total_cost):
     return total_cost
 
 
-def handle_taxi_choice(current_taxi: Taxi | SilverServiceTaxi) -> Taxi | SilverServiceTaxi:
+def handle_taxi_choice(current_taxi):
     print("Taxis available:")
-    for i, taxi in enumerate(TAXIS):
-        print(f"{i} - {taxi}")
+    display_taxis()
     taxi_choice = int(input("Choose taxi: "))
     try:
-        current_taxi = TAXIS[taxi_choice]
+        current_taxi = taxis[taxi_choice]
     except IndexError:
         print("Invalid taxi choice")
     return current_taxi
 
 
-def calculate_trip_cost(current_taxi: bool, journey_length: float):
+def display_taxis():
+    for i, taxi in enumerate(taxis):
+        print(f"{i} - {taxi}")
+
+
+def calculate_trip_cost(current_taxi, journey_length):
     current_taxi.drive(journey_length)
     trip_cost = current_taxi.get_fare()
     return trip_cost
