@@ -19,16 +19,31 @@ def main():
     choice = input(">>> ").strip().lower()
     while choice != "q":
         if choice == "d":
-            if current_taxi:
-                current_taxi.start_fare()
-                journey_length = float(input("Drive how far? "))
-                trip_cost = calculate_trip_cost(current_taxi, journey_length)
-                total_cost += trip_cost
-                print(f"Your {current_taxi} cost you ${trip_cost}")
+            handle_drive_choice(current_taxi, total_cost)
+        elif choice == "c":
+            print("Taxis available:")
+            for i, taxi in enumerate(TAXIS):
+                print(f"{i} - {taxi}")
+            taxi_choice = int(input("Choose taxi: "))
+            if taxi_choice < len(TAXIS):
+                current_taxi = TAXIS[taxi_choice]
+                print(f"Bill to date: ${total_cost:.2f}")
             else:
-                print("You need to choose a taxi before you can drive")
+                print("Invalid taxi choice")
+                print(f"Bill to date: ${total_cost:.2f}")
         print(MENU)
         choice = input(">>>").strip().lower()
+
+
+def handle_drive_choice(current_taxi, total_cost: int):
+    if current_taxi:
+        current_taxi.start_fare()
+        journey_length = float(input("Drive how far? "))
+        trip_cost = calculate_trip_cost(current_taxi, journey_length)
+        total_cost += trip_cost
+        print(f"Your {current_taxi} cost you ${trip_cost}")
+    else:
+        print("You need to choose a taxi before you can drive")
 
 
 def calculate_trip_cost(current_taxi: bool, journey_length: float):
