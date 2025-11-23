@@ -21,18 +21,23 @@ def main():
         if choice == "d":
             handle_drive_choice(current_taxi, total_cost)
         elif choice == "c":
-            print("Taxis available:")
-            for i, taxi in enumerate(TAXIS):
-                print(f"{i} - {taxi}")
-            taxi_choice = int(input("Choose taxi: "))
-            if taxi_choice < len(TAXIS):
-                current_taxi = TAXIS[taxi_choice]
-                print(f"Bill to date: ${total_cost:.2f}")
-            else:
-                print("Invalid taxi choice")
-                print(f"Bill to date: ${total_cost:.2f}")
+            current_taxi = handle_taxi_choice(current_taxi, total_cost)
         print(MENU)
         choice = input(">>>").strip().lower()
+
+
+def handle_taxi_choice(current_taxi: Taxi | SilverServiceTaxi, total_cost: int) -> Taxi | SilverServiceTaxi:
+    print("Taxis available:")
+    for i, taxi in enumerate(TAXIS):
+        print(f"{i} - {taxi}")
+    taxi_choice = int(input("Choose taxi: "))
+    try:
+        current_taxi = TAXIS[taxi_choice]
+        print(f"Bill to date: ${total_cost:.2f}")
+    except IndexError:
+        print("Invalid taxi choice")
+        print(f"Bill to date: ${total_cost:.2f}")
+    return current_taxi
 
 
 def handle_drive_choice(current_taxi, total_cost: int):
