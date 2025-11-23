@@ -15,8 +15,6 @@ class UnreliableCar(Car):
 
     def drive(self, distance):
         if randint(0, 100) < self.reliability:
-            distance_driven = super().drive(distance)
-        else:
-            distance_driven = 0
-        return distance_driven
+            return super().drive(distance)
+        return 0
 
